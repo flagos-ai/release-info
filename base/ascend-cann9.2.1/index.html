@@ -48,11 +48,7 @@ Table of Contents</button><nav id=toc-mobile><ul class=dropdown-menu><li><ul><li
   harbor.baai.ac.cn/flagos-base/flagos-base-ascend-cann9.2.1:2.3.0 bash</code>
   </pre></div><h2 id=verify>Verify <a href=#verify class=anchor aria-hidden=true><i class="material-icons align-middle">link</i></a></h2><p>Inside the container, confirm the accelerator is visible:</p><div class=prism-codeblock><pre id=37f714d class=language-bash>
   <code>npu-smi info</code>
-  </pre></div><p><em>Last updated: 2026-12-02 11:25:25 · <code>f309458d3b5e</code></em></p><h2 id=changelog>Changelog <a href=#changelog class=anchor aria-hidden=true><i class="material-icons align-middle">link</i></a></h2><h3 id=230>2.3.0 <a href=#230 class=anchor aria-hidden=true><i class="material-icons align-middle">link</i></a></h3><p><em>2026-12-02 03:27:03</em></p><ul><li><code>bishengir-opt</code> is the vendor&rsquo;s own 2.0.0 again. The 1.1.0 swap was a
-workaround for the 3.5-line FlagTree wheel, which writes MLIR bytecode
-that 2.0.0 cannot parse (#1929). FlagTree now ships a 3.6-line build
-whose output parses cleanly on the stock toolchain, so the base keeps
-the vendor component and the rest of the 9.2.1 toolchain is unchanged.</li></ul><p><em>2026-11-19 13:57:27</em></p><ul><li><code>vendor.sh</code> no longer overwrites a caller&rsquo;s <code>PYTHONPATH</code>: it now
+  </pre></div><p><em>Last updated: 2026-12-02 11:25:25 · <code>f309458d3b5e</code></em></p><h2 id=changelog>Changelog <a href=#changelog class=anchor aria-hidden=true><i class="material-icons align-middle">link</i></a></h2><h3 id=230>2.3.0 <a href=#230 class=anchor aria-hidden=true><i class="material-icons align-middle">link</i></a></h3><p><em>2026-11-19 13:57:27</em></p><ul><li><code>vendor.sh</code> no longer overwrites a caller&rsquo;s <code>PYTHONPATH</code>: it now
 prepends the SDK paths only when they are absent, keeping any path the
 container was started with (#1866).</li><li>Non-interactive bash loads <code>vendor.sh</code> through <code>BASH_ENV</code>, so the old
 absolute <code>export</code> dropped the caller&rsquo;s entries before Python ever ran
