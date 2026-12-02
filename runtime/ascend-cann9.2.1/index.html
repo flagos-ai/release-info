@@ -54,8 +54,7 @@ Table of Contents</button><nav id=toc-mobile><ul class=dropdown-menu><li><ul><li
 ascend line. It carries the patched LLVM whose MLIR bytecode this CANN&rsquo;s
 own <code>bishengir-opt</code> 2.0.0 parses for kernels that cast an integer to a
 pointer type — vLLM&rsquo;s <code>_apply_write_kernel</code> is one — which the 3.5-line
-wheel&rsquo;s output failed (#1929).</li><li>Built on the base that keeps the vendor&rsquo;s <code>bishengir-opt</code>; the 9.0.0
-1.1.0 swap is withdrawn.</li></ul><p><em>2026-11-20 17:35:44</em></p><ul><li>Installs the requirements CANN leaves undeclared on two paths: <code>tbe</code>
+wheel&rsquo;s output failed (#1929).</li></ul><p><em>2026-11-20 17:35:44</em></p><ul><li>Installs the requirements CANN leaves undeclared on two paths: <code>tbe</code>
 imports decorator and ml-dtypes at module load, and ms-service-profiler&rsquo;s
 vllm plugin imports the otlp exporters.</li></ul><p><em>2026-11-19 15:42:45</em></p><ul><li>Rebuilt on the current base image, which no longer lets <code>vendor.sh</code>
 overwrite a caller&rsquo;s <code>PYTHONPATH</code> (#1882).</li></ul><p><em>2026-11-10 09:09:56</em></p><p>Rebuild to ship the current in-image helper script: the <code>compiler</code> script&rsquo;s pip installs now honour a pip cache mounted at <code>PIP_CACHE_DIR</code> instead of re-downloading the wheel every time (#1709). Nothing else about the image changes.</p><p><em>2026-11-04 07:42:15</em></p><p>flagcx 0.14.1+cann9.2.1 becomes a runtime dependency on this backend: configs.yaml deps: now pins flagcx==0.14.1+cann9.2.1, so the DEPS install pulls it from the vendor index and FlagTree resolves libflagcx.so to the package&rsquo;s copy instead of the one triton/_C bundles. Nothing else about the image changes.</p><p><em>2026-11-04 06:08:40</em></p><ul><li>First delivery of this backend&rsquo;s runtime image. It layers the python 3.12
