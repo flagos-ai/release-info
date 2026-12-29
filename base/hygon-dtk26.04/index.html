@@ -47,15 +47,15 @@ Table of Contents</button><nav id=toc-mobile><ul class=dropdown-menu><li><ul><li
 <code>PYTHONPATH</code> guard reads the variable as <code>${PYTHONPATH:-}</code>, so an unset
 one no longer stops the shell before the guard can prepend the SDK
 paths. Every <code>bash -u</code> in the image was exposed to this, because
-non-interactive bash loads <code>vendor.sh</code> through <code>BASH_ENV</code>.</li></ul><p><em>2026-11-19 13:58:04</em></p><ul><li><code>vendor.sh</code> no longer overwrites a caller&rsquo;s <code>PYTHONPATH</code>: it now
-prepends the SDK paths only when they are absent, keeping any path the
-container was started with (#1866).</li><li>Non-interactive bash loads <code>vendor.sh</code> through <code>BASH_ENV</code>, so the old
-absolute <code>export</code> dropped the caller&rsquo;s entries before Python ever ran
-and broke imports that depended on them.</li></ul><p><em>2026-11-24 14:37:16</em></p><ul><li>The aillvm tree is now the <code>dtk_llvm-1.0.0+dtk2604...5f9d5e</code> build, in
+non-interactive bash loads <code>vendor.sh</code> through <code>BASH_ENV</code>.</li></ul><p><em>2026-11-24 14:37:16</em></p><ul><li>The aillvm tree is now the <code>dtk_llvm-1.0.0+dtk2604...5f9d5e</code> build, in
 the SDK root in place of the bare <code>dtk_llvm.run</code>. Both compilers need it:
 FlagTree 0.7.1a1 emits an i64 <code>make.buffer.rsrc</code> numRecords and triton
 3.6.0 passes <code>-amdgpu-disable-backoff-barrier=false</code>, and the bare
-tree&rsquo;s clang-18 rejects both.</li></ul><p><em>2026-10-27 02:02:24</em></p><ul><li><code>libgoogle-glog0v6t64</code> is installed for the <code>libglog.so.1</code> soname: torch&rsquo;s
+tree&rsquo;s clang-18 rejects both.</li></ul><p><em>2026-11-19 13:58:04</em></p><ul><li><code>vendor.sh</code> no longer overwrites a caller&rsquo;s <code>PYTHONPATH</code>: it now
+prepends the SDK paths only when they are absent, keeping any path the
+container was started with (#1866).</li><li>Non-interactive bash loads <code>vendor.sh</code> through <code>BASH_ENV</code>, so the old
+absolute <code>export</code> dropped the caller&rsquo;s entries before Python ever ran
+and broke imports that depended on them.</li></ul><p><em>2026-10-27 02:02:24</em></p><ul><li><code>libgoogle-glog0v6t64</code> is installed for the <code>libglog.so.1</code> soname: torch&rsquo;s
 c10 headers make an extension build link glog (<code>C10_USE_GLOG</code>) and DTK
 ships no such library, so <code>import vllm_fl._C</code> failed and this backend&rsquo;s
 application layer could not load its native plugin.</li></ul><h3 id=220>2.2.0 <a href=#220 class=anchor aria-hidden=true><i class="material-icons align-middle">link</i></a></h3><p><em>2026-09-17 01:20:40</em></p><ul><li>Rebuilt to carry the new stack-wide tag; nothing in this layer changed.</li></ul><h3 id=212>2.1.2 <a href=#212 class=anchor aria-hidden=true><i class="material-icons align-middle">link</i></a></h3><p><em>2026-08-16 03:44:50</em></p><ul><li>First delivery: Hygon DTK 26.04 with the DTK LLVM toolchain on
